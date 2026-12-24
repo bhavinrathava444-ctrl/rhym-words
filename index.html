@@ -45,6 +45,23 @@ body{background:linear-gradient(#4fb8ff,#bfe9ff 70%,#fff3c4) fixed;color:#12315c
 h1{color:#fff}
 #msg:not(:empty){background:#fff;border-radius:12px;padding:8px}
 #turnText,#roomText,#stats,#local p{background:#ffffffd9;border-radius:12px;padding:8px;text-align:center}
+
+#numberGame{background:#ffffffea;color:#12315c;border:3px solid #ffffff;border-radius:24px;padding:18px;box-shadow:0 10px 28px #16518a30}
+#numberGame h2{font-size:1.65rem;text-align:center;color:#12315c}
+#numberGame .solo-kicker{font-size:.75rem;font-weight:900;letter-spacing:2px;text-align:center;color:#5a4acb}
+#numberGame .solo-copy{text-align:center;line-height:1.45}
+#numberGame .row{gap:10px}
+#numberGame .level-pick{background:#fff;color:#263d68;box-shadow:0 4px 0 #c7d7e8;border:2px solid #dbe8f4;font-size:.95rem;padding:12px 7px}
+#numberGame .level-pick[aria-pressed="true"]{background:#7057e8;color:#fff;border-color:#7057e8;box-shadow:0 4px 0 #4935ad}
+#numberGame .guess-row{display:flex;gap:10px;align-items:stretch}
+#numberGame input{min-width:0;text-align:center;font-size:1.25rem;border:2px solid #dbe8f4}
+#numberGame #ngGuess{background:#35e0a1;box-shadow:0 5px 0 #138a60;max-width:128px}
+#numberGame #ngNew{background:#ffd93d}
+#ngStatus{min-height:3em;background:#f0f6ff;border-radius:14px;padding:12px;text-align:center;font-weight:800;line-height:1.4}
+#ngStatus.good{background:#dcfff0;color:#08764c}
+#ngStatus.hint{background:#fff5d5;color:#674600}
+#ngStats{background:#f1efff;border-radius:12px;padding:10px;text-align:center;font-weight:800;flex:1}
+
 </style>
 </head>
 <body>
@@ -99,6 +116,26 @@ h1{color:#fff}
     <button id="begin">Start game</button>
     <ul id="used"></ul>
     <button id="leave" class="alt">Leave room</button>
+  </section>
+
+  <section id="numberGame" aria-labelledby="numberTitle">
+    <p class="solo-kicker">SOLO MINI GAME</p>
+    <h2 id="numberTitle">Guess the Number 🔢</h2>
+    <p class="solo-copy">Secret number dhoondo. Har guess ke baad hint milega — koi room ya login nahi chahiye.</p>
+    <div class="row" role="group" aria-label="Choose difficulty">
+      <button type="button" class="level-pick" id="ngEasy" aria-pressed="true">Easy · 0–100</button>
+      <button type="button" class="level-pick" id="ngHard" aria-pressed="false">Hard · 0–200</button>
+    </div>
+    <p id="ngRange" class="solo-copy">Easy: 7 tries</p>
+    <p id="ngStatus" role="status" aria-live="polite">Pick a number and make your first guess!</p>
+    <div class="guess-row">
+      <input id="ngInput" type="number" inputmode="numeric" min="0" max="100" placeholder="Your guess" aria-label="Your number guess">
+      <button type="button" id="ngGuess">Guess</button>
+    </div>
+    <div class="row">
+      <button type="button" id="ngNew">New number ↻</button>
+      <p id="ngStats" aria-live="polite">0 guesses · 7 tries left</p>
+    </div>
   </section>
 </main>
 
@@ -283,6 +320,52 @@ $("startLocal").onclick = () => {
   list.forEach((name,i) => room.players["p"+i] = {name, at:i});
   say(""); start(room); render();
 };
+
+
+// Solo number game: works without Firebase or a multiplayer room.
+(() => {
+  const input = $("ngInput"), status = $("ngStatus"), stats = $("ngStats");
+  let max = 100, secret = 0, used = 0, ended = false;
+  const triesFor = n => n === 100 ? 7 : 8;
+  function startNumberRound(){
+    secret = Math.floor(Math.random() * (max + 1)); used = 0; ended = false;
+    input.value = ""; input.max = String(max); input.disabled = false; $("ngGuess").disabled = false;
+    $("ngRange").textContent = (max === 100 ? "Easy" : "Hard") + ": " + triesFor(max) + " tries · numbers 0–" + max;
+    status.className = ""; status.textContent = "Pick a number from 0 to " + max + " and make your first guess!";
+    stats.textContent = "0 guesses · " + triesFor(max) + " tries left";
+  }
+  function chooseNumberLevel(next){
+    max = next;
+    $("ngEasy").setAttribute("aria-pressed", String(max === 100));
+    $("ngHard").setAttribute("aria-pressed", String(max === 200));
+    startNumberRound();
+  }
+  function makeNumberGuess(){
+    if(ended) return;
+    const value = input.value.trim();
+    if(value === "") { status.className = "hint"; status.textContent = "Pehle apna guess type karo."; input.focus(); return; }
+    const guess = Number(value);
+    if(!Number.isInteger(guess) || guess < 0 || guess > max){ status.className = "hint"; status.textContent = "0 se " + max + " ke beech ek poora number daalo."; input.focus(); return; }
+    used++;
+    const left = triesFor(max) - used;
+    stats.textContent = used + (used === 1 ? " guess · " : " guesses · ") + left + " tries left";
+    if(guess === secret){
+      ended = true; status.className = "good"; status.textContent = "🎉 Sahi pakda! Number " + secret + " tha — " + used + (used === 1 ? " try" : " tries") + " mein!";
+    } else if(left <= 0){
+      ended = true; status.className = "hint"; status.textContent = "Round over! Number " + secret + " tha. New number dabao aur phir try karo.";
+    } else {
+      status.className = "hint"; status.textContent = (guess < secret ? "📈 Thoda higher!" : "📉 Thoda lower!") + " " + left + " tries aur hain.";
+      input.value = ""; input.focus();
+    }
+    if(ended){ input.disabled = true; $("ngGuess").disabled = true; }
+  }
+  $("ngEasy").onclick = () => chooseNumberLevel(100);
+  $("ngHard").onclick = () => chooseNumberLevel(200);
+  $("ngNew").onclick = startNumberRound;
+  $("ngGuess").onclick = makeNumberGuess;
+  input.addEventListener("keydown", event => { if(event.key === "Enter"){ event.preventDefault(); makeNumberGuess(); } });
+  startNumberRound();
+})();
 
 if(online){
   firebase.initializeApp(CONFIG);

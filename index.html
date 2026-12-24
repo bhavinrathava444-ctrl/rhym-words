@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rhyme War</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4fb8ff">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;font-family:"Trebuchet MS",sans-serif}
+body{background:linear-gradient(160deg,#5b2bd9,#d9368b 55%,#ff8a3d) fixed;color:#fff;min-height:100vh}
+main,section{display:flex;flex-direction:column;gap:16px}
+main{max-width:430px;margin:auto;padding:20px 14px}
+h1{font-size:2.6rem;text-align:center;text-shadow:0 4px 0 #2b1166}
+input,select,button{font-size:1.05rem;padding:14px;border:0;border-radius:14px;width:100%;background:#fff;color:#2b1166}
+button{font-weight:800;background:#ffd93d;box-shadow:0 5px 0 #b8860b;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #b8860b}
+#join,#begin,#send{background:#35e0a1;box-shadow:0 5px 0 #138a60}
+#leave,#hint{background:#7fe3ff;box-shadow:0 5px 0 #1b7f9e}
+.row{display:flex;gap:16px}
+.end{font-size:3rem;font-weight:800;text-align:center;background:#2b1166;border-radius:20px;padding:8px}
+#word{min-height:58px;background:#fff;color:#2b1166;border-radius:14px;text-align:center;font-size:1.8rem;font-weight:800;padding:12px;letter-spacing:3px}
+#kb{display:flex;flex-direction:column;gap:9px}
+#kb div{display:flex;gap:5px;justify-content:center}
+#kb button{flex:1;max-width:40px;padding:14px 0;border-radius:9px;background:#fff;box-shadow:0 4px 0 #a99bd6}
+#kb button.wide{max-width:64px;background:#ff6b6b;color:#fff}
+ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+li{background:#fff;color:#2b1166;border-radius:20px;padding:6px 14px}
+li.turn{background:#ffd93d;font-weight:800}
+li.out{text-decoration:line-through;opacity:.5}
+#msg{text-align:center;font-weight:800;min-height:1.3em}
+[hidden]{display:none!important}
+body{background:linear-gradient(#4fb8ff,#bfe9ff 70%,#fff3c4) fixed;color:#12315c}
+#scene{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.sun{position:absolute;top:30px;right:24px;width:70px;height:70px;border-radius:50%;background:#ffd93d;box-shadow:0 0 40px 14px #ffe98a}
+.cloud{position:absolute;width:110px;height:34px;border-radius:40px;background:#fff;animation:fly 45s linear infinite}
+.cloud::after{content:"";position:absolute;left:24px;top:-22px;width:54px;height:54px;border-radius:50%;background:#fff}
+.bird{position:absolute;width:44px;fill:none;stroke:#12315c;stroke-width:4;stroke-linecap:round;animation:fly 16s linear infinite}
+.bird path{animation:flap .5s ease-in-out infinite alternate;transform-origin:center}
+.land{position:absolute;bottom:0;width:100%;height:24vh}
+@keyframes fly{from{left:-130px}to{left:100%}}
+@keyframes flap{to{transform:scaleY(-.5)}}
+@media (prefers-reduced-motion:reduce){.bird,.cloud,.bird path{animation:none}.bird,.cloud{left:12%}}
+h1{color:#fff}
+#msg:not(:empty){background:#fff;border-radius:12px;padding:8px}
+#turnText,#roomText,#stats,#local p{background:#ffffffd9;border-radius:12px;padding:8px;text-align:center}
+</style>
+</head>
+<body>
+<div id="scene" aria-hidden="true">
+<div class="sun"></div>
+<div class="cloud" style="top:12%;animation-delay:-8s"></div>
+<div class="cloud" style="top:34%;animation-delay:-30s"></div>
+<svg class="bird" style="top:9%;animation-delay:-2s" viewBox="0 0 44 24"><path d="M2 16Q12 0 22 14Q32 0 42 16"/></svg>
+<svg class="bird" style="top:16%;animation-delay:-9s" viewBox="0 0 44 24"><path d="M2 16Q12 0 22 14Q32 0 42 16"/></svg>
+<svg class="bird" style="top:27%;animation-delay:-13s" viewBox="0 0 44 24"><path d="M2 16Q12 0 22 14Q32 0 42 16"/></svg>
+<svg class="land" viewBox="0 0 400 100" preserveAspectRatio="none">
+<path fill="#7ed957" d="M0 45Q90 0 200 45T400 35V100H0Z"/>
+<path fill="#3fae49" d="M0 75Q110 40 220 72T400 65V100H0Z"/>
+</svg>
+</div>
+<main>
+  <h1>Rhyme War 🎤</h1>
+  <p id="msg" role="status"></p>
+
+  <section id="login" hidden>
+    <button id="google">Login with Google</button>
+    <button id="guest">Play as guest</button>
+  </section>
+
+  <section id="home" hidden>
+    <p id="stats"></p>
+    <input id="nick" maxlength="14" placeholder="Nickname (profile)">
+    <input id="code" maxlength="4" inputmode="numeric" placeholder="4-digit room code">
+    <div class="row"><button id="create">Create room</button><button id="join" class="alt">Join room</button></div>
+  </section>
+
+  <section id="local" hidden>
+    <p>Offline mode: ek hi phone, baari-baari khelo.</p>
+    <input id="names" placeholder="Names: Bhavin, Ravi">
+    <button id="startLocal">Start game</button>
+  </section>
+
+  <select id="level" aria-label="Level">
+    <option value="2">Easy: last 2 letters</option>
+    <option value="3">Medium: last 3 letters</option>
+    <option value="4">Hard: last 4 letters</option>
+  </select>
+
+  <section id="game" hidden>
+    <p id="roomText"></p>
+    <ul id="players"></ul>
+    <div class="end" id="ending"></div>
+    <p id="turnText"></p>
+    <div id="word" aria-live="polite"></div>
+    <div id="kb"></div>
+    <div class="row"><button id="hint">Hint 💡</button><button id="send">Send ✔</button></div>
+    <button id="begin">Start game</button>
+    <ul id="used"></ul>
+    <button id="leave" class="alt">Leave room</button>
+  </section>
+</main>
+
+<!-- Firebase rules (Realtime Database > Rules):
+{"rules":{"rooms":{"$c":{".read":"auth != null",".write":"auth != null"}},
+"users":{"$u":{".read":"auth.uid === $u",".write":"auth.uid === $u"}}}} -->
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-database-compat.js"></script>
+<script>
+// Firebase ka config yahan paste karo. Khali rahega to offline mode chalega.
+const CONFIG = {
+  apiKey: "AIzaSyDOJEqXLyN1rVrO1IJLdlXHS1jTiXpkcII",
+  authDomain: "rhym-words.firebaseapp.com",
+  databaseURL: "https://rhym-words-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "rhym-words",
+  appId: "1:351127979158:web:f83d20b6f7e91c5676eeb7"
+};
+const online = !!CONFIG.apiKey;
+const $ = id => document.getElementById(id);
+const TURN = 30000;
+let db, me, profile = {wins:0}, room = null, code = "", offset = 0, counted = false, busy = false, typed = "";
+
+const say = t => $("msg").textContent = t;
+const show = id => { ["login","home","local","game"].forEach(s => $(s).hidden = s !== id); $("level").hidden = id === "game" || id === "login"; };
+const now = () => Date.now() + offset;
+const ids = r => Object.keys(r.players).sort((a,b) => r.players[a].at - r.players[b].at);
+const alive = r => ids(r).filter(i => !r.players[i].out);
+
+// Room badlne ka ek hi rasta (online = transaction)
+function change(fn){
+  if(!online){ fn(room); render(); return Promise.resolve(); }
+  return db.ref("rooms/"+code).transaction(r => { if(r) fn(r); return r; });
+}
+function nextTurn(r, from){
+  const all = ids(r); let i = all.indexOf(from);
+  do { i = (i+1) % all.length; } while(r.players[all[i]].out);
+  r.turn = all[i]; r.deadline = now() + TURN;
+  if(alive(r).length < 2){ r.state = "over"; r.winner = alive(r)[0]; }
+}
+function start(r){
+  Object.values(r.players).forEach(p => p.out = false);
+  r.state = "play"; r.len = Number($("level").value); r.used = {}; r.ending = ""; r.winner = null;
+  r.turn = ids(r)[0]; r.deadline = now() + TURN;
+}
+
+async function sendWord(){
+  const w = typed;
+  const turn = room.turn;
+  if(busy || room.state !== "play" || (online && turn !== me)) return;
+  if(w.length < Math.max(3, room.len)) return say("Word thoda bada likho.");
+  if(room.ending && !w.endsWith(room.ending)) return say("Word '" + room.ending + "' se khatam hona chahiye.");
+  if(room.used && room.used[w]) return say("Ye word use ho chuka hai.");
+  busy = true;
+  try{
+    const res = await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/"+w);
+    if(res.status === 404){ busy = false; return say("Dictionary mein ye word nahi mila."); }
+  }catch(e){ /* internet nahi: word maan lo */ }
+  busy = false; say(""); setWord("");
+  await change(r => {
+    if(r.turn !== turn || r.state !== "play" || (r.used && r.used[w])) return;
+    r.used = r.used || {}; r.used[w] = now();
+    r.ending = r.ending || w.slice(-r.len);
+    nextTurn(r, turn);
+  });
+}
+
+function render(){
+  if(!room){ say("Room band ho gaya."); return show(online ? "home" : "local"); }
+  show("game");
+  const mine = !online || room.turn === me;
+  $("roomText").textContent = online ? "Room code: " + code : "Offline game";
+  $("players").replaceChildren(...ids(room).map(i => {
+    const li = document.createElement("li"), p = room.players[i];
+    li.textContent = p.name;
+    li.className = p.out ? "out" : (room.state === "play" && i === room.turn ? "turn" : "");
+    return li;
+  }));
+  $("used").replaceChildren(...Object.entries(room.used || {}).sort((a,b) => b[1]-a[1]).map(([w]) => {
+    const li = document.createElement("li"); li.textContent = w; return li;
+  }));
+  $("ending").textContent = room.state === "play" ? (room.ending ? "-" + room.ending : "Any word") : "";
+  $("word").hidden = $("kb").hidden = $("send").hidden = $("hint").hidden = !(room.state === "play" && mine);
+  $("begin").hidden = !(room.state !== "play" && (!online || room.host === me) && ids(room).length > 1);
+  $("level").hidden = $("begin").hidden;
+  $("begin").textContent = room.state === "over" ? "Play again" : "Start game";
+  if(room.state === "wait") $("turnText").textContent = "Players ka wait ho raha hai (kam se kam 2).";
+  if(room.state === "over"){
+    $("turnText").textContent = "🏆 Winner: " + room.players[room.winner].name;
+    if(online && room.winner === me && !counted){
+      counted = true; db.ref("users/"+me+"/wins").set(++profile.wins);
+    }
+  } else counted = false;
+}
+
+// Timer
+setInterval(() => {
+  if(!room || room.state !== "play") return;
+  const left = Math.ceil((room.deadline - now())/1000), turn = room.turn;
+  $("turnText").textContent = room.players[turn].name + " ki baari, " + Math.max(left,0) + " sec";
+  if(left < -1 || (!online && left <= 0))
+    change(r => { if(r.state === "play" && r.turn === turn && now() >= r.deadline){ r.players[turn].out = true; nextTurn(r, turn); } });
+}, 500);
+
+function enter(c){
+  code = c;
+  const ref = db.ref("rooms/"+code);
+  ref.on("value", s => { room = s.val(); if(!room) ref.off(); render(); });
+}
+async function go(isNew){
+  const name = $("nick").value.trim();
+  if(!name) return say("Pehle nickname likho.");
+  db.ref("users/"+me+"/name").set(name);
+  const c = isNew ? String(Math.floor(1000 + Math.random()*9000)) : $("code").value.trim();
+  if(!/^\d{4}$/.test(c)) return say("4-digit code likho.");
+  const ref = db.ref("rooms/"+c), snap = await ref.get(), player = {name, at: now(), out:false};
+  if(isNew){
+    if(snap.exists()) return say("Code busy hai, dobara Create dabao.");
+    await ref.set({host: me, state:"wait", players:{[me]: player}});
+    ref.onDisconnect().remove();               // temporary memory
+  } else {
+    if(!snap.exists()) return say("Room nahi mila.");
+    if(snap.val().state === "play") return say("Game chal raha hai, thoda wait karo.");
+    await ref.child("players/"+me).set(player);
+  }
+  say(""); enter(c);
+}
+
+// Apna keyboard
+function setWord(t){ typed = t.slice(0,14); $("word").textContent = typed; }
+function press(k){
+  if($("word").hidden) return;
+  if(k === "⌫") setWord(typed.slice(0,-1)); else setWord(typed + k);
+}
+["qwertyuiop","asdfghjkl","zxcvbnm⌫"].forEach(line => {
+  const row = document.createElement("div");
+  [...line].forEach(k => {
+    const b = document.createElement("button");
+    b.textContent = k; if(k === "⌫") b.className = "wide";
+    b.onclick = () => press(k); row.append(b);
+  });
+  $("kb").append(row);
+});
+document.addEventListener("keydown", e => {
+  if($("game").hidden) return;
+  if(e.key === "Enter"){ e.preventDefault(); sendWord(); }
+  else if(e.key === "Backspace") press("⌫");
+  else if(/^[a-z]$/i.test(e.key)) press(e.key.toLowerCase());
+});
+
+// Hint: computer ek word suggest karta hai, aadha chhupa ke
+$("hint").onclick = async () => {
+  if(!room.ending) return say("Pehla word kuch bhi likho, jaise cat.");
+  try{
+    const res = await fetch("https://api.datamuse.com/words?max=60&sp=*" + room.ending);
+    const list = (await res.json()).map(x => x.word).filter(w => /^[a-z]{3,10}$/.test(w) && !(room.used && room.used[w]));
+    if(!list.length) return say("Hint nahi mila.");
+    const w = list[Math.floor(Math.random() * Math.min(list.length, 15))];
+    say("Hint: " + w[0] + " _".repeat(Math.max(w.length - room.ending.length - 1, 0)) + " " + room.ending);
+  }catch(e){ say("Hint ke liye internet chahiye."); }
+};
+
+$("send").onclick = sendWord;
+$("begin").onclick = () => change(start);
+$("create").onclick = () => go(true).catch(e => say(e.message));
+$("join").onclick = () => go(false).catch(e => say(e.message));
+$("leave").onclick = async () => {
+  if(online){
+    const ref = db.ref("rooms/"+code); ref.off();
+    if(room.host === me) await ref.remove();
+    else await change(r => {
+      if(r.state === "play"){ r.players[me].out = true; if(r.turn === me || alive(r).length < 2) nextTurn(r, me); }
+      else delete r.players[me];
+    });
+  }
+  room = null; say(""); show(online ? "home" : "local");
+};
+$("startLocal").onclick = () => {
+  const list = $("names").value.split(",").map(n => n.trim()).filter(Boolean);
+  if(list.length < 2) return say("2 names comma se likho.");
+  room = {players:{}};
+  list.forEach((name,i) => room.players["p"+i] = {name, at:i});
+  say(""); start(room); render();
+};
+
+if(online){
+  firebase.initializeApp(CONFIG);
+  db = firebase.database();
+  db.ref(".info/serverTimeOffset").on("value", s => offset = s.val() || 0);
+  $("google").onclick = () => firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e => say(e.message));
+  $("guest").onclick = () => firebase.auth().signInAnonymously().catch(e => say(e.message));
+  firebase.auth().onAuthStateChanged(async u => {
+    if(!u) return show("login");
+    me = u.uid;
+    profile = {wins:0, ...(await db.ref("users/"+me).get()).val()};
+    $("nick").value = profile.name || (u.displayName || "").split(" ")[0];
+    $("stats").textContent = "Tumhari wins: " + profile.wins;
+    show("home");
+  });
+} else show("local");
+</script>
+</body>
+</html>

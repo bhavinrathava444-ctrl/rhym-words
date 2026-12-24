@@ -16,7 +16,7 @@ h1{font-size:2.6rem;text-align:center;text-shadow:0 4px 0 #2b1166}
 input,select,button{font-size:1.05rem;padding:14px;border:0;border-radius:14px;width:100%;background:#fff;color:#2b1166}
 button{font-weight:800;background:#ffd93d;box-shadow:0 5px 0 #b8860b;cursor:pointer}
 button:active{transform:translateY(3px);box-shadow:0 2px 0 #b8860b}
-#join,#begin,#send{background:#35e0a1;box-shadow:0 5px 0 #138a60}
+#join,#begin,#send,#guest{background:#35e0a1;box-shadow:0 5px 0 #138a60}
 #leave,#hint{background:#7fe3ff;box-shadow:0 5px 0 #1b7f9e}
 .row{display:flex;gap:16px}
 .end{font-size:3rem;font-weight:800;text-align:center;background:#2b1166;border-radius:20px;padding:8px}
@@ -64,9 +64,9 @@ h1{color:#fff}
   <h1>Rhyme War 🎤</h1>
   <p id="msg" role="status"></p>
 
-  <section id="login" hidden>
+  <section id="login">
     <button id="google">Login with Google</button>
-    <button id="guest">Play as guest</button>
+    <button id="guest">▶ PLAY</button>
   </section>
 
   <section id="home" hidden>

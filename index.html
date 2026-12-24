@@ -62,6 +62,32 @@ h1{color:#fff}
 #ngStatus.hint{background:#fff5d5;color:#674600}
 #ngStats{background:#f1efff;border-radius:12px;padding:10px;text-align:center;font-weight:800;flex:1}
 
+
+:root{--ink:#172b51;--purple:#6b54e8;--mint:#2dd4a0;--yellow:#ffdb63;--glass:#ffffffed;--shadow:0 18px 55px #20375b24}
+body{background:radial-gradient(ellipse at 12% 10%,#e5f1ff 0,#c9e6ff 33%,transparent 61%),linear-gradient(145deg,#eef5ff,#fff4d6 70%,#e4f7ef) fixed;color:var(--ink);min-height:100vh;padding:28px 16px 60px}
+#scene{opacity:.28}.sun{background:#ffc957;box-shadow:0 0 65px 20px #ffe7a3}
+main{width:min(100%,760px);max-width:760px;margin:0 auto;padding:0;gap:20px;position:relative;z-index:1}
+.screen{width:100%;background:var(--glass);border:1px solid #fff;border-radius:30px;padding:clamp(22px,5vw,42px);box-shadow:var(--shadow);backdrop-filter:blur(12px);gap:18px}
+.welcome{text-align:center;align-items:center;padding-top:38px;padding-bottom:36px;background:linear-gradient(145deg,#ffffffef,#f1f2ffed)}
+.brand-mark{width:62px;height:62px;border-radius:20px;display:grid;place-items:center;color:white;font-weight:1000;font-size:1.2rem;background:linear-gradient(145deg,#7b67ff,#3fa8ef);box-shadow:0 8px 20px #6556d944;transform:rotate(-7deg)}
+.eyebrow{font-size:.72rem;letter-spacing:2px;font-weight:1000;color:#7565ce;text-align:center}
+h1{font-size:clamp(3.2rem,12vw,6rem);line-height:.95;color:#1e3158;text-shadow:none;letter-spacing:-4px}h1 span{color:#735de7}
+h2{font-size:clamp(1.7rem,6vw,2.4rem);text-align:center;line-height:1.1;color:#1e3158}h3{font-size:1.03rem;color:#21365d}
+.lead{font-size:1.08rem;color:#5b6e8e}.welcome-actions{width:min(100%,390px);display:grid;gap:13px;margin:6px 0}
+button{border-radius:15px;background:var(--yellow);color:#382b68;box-shadow:0 5px 0 #d4ac35;transition:transform .12s,filter .12s}button:hover{filter:brightness(1.035);transform:translateY(-1px)}button:active{transform:translateY(3px);box-shadow:0 2px 0 #d4ac35}button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+button.primary,#guest,#send,#begin{background:linear-gradient(135deg,#7058e9,#5849cf);color:white;box-shadow:0 5px 0 #4133a4}
+button.secondary,#join,#ngHigher,#ngLower{background:#e8f4ff;color:#22436d;box-shadow:0 4px 0 #bfd6ee}
+.big{font-size:1.2rem;padding:17px}.feature-row{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}.feature-row span{background:#f0f4ff;border:1px solid #e0e7fb;border-radius:30px;padding:8px 12px;color:#506283;font-size:.82rem;font-weight:800}
+.panel h2{margin:0}.muted{color:#687994;text-align:center;line-height:1.5}.tiny-note{font-size:.82rem;color:#8793a8;text-align:center;line-height:1.45}.field-label{font-size:.83rem;font-weight:900;color:#4d6080;margin-bottom:-10px}
+input,select{border:1.5px solid #dce5f2;box-shadow:inset 0 1px 2px #172b5108;color:#22385e;background:#fff}input:focus{outline:3px solid #8f83f466;border-color:#7969e8}
+.back-link{background:transparent;color:#5c6e8a;box-shadow:none;text-align:left;padding:4px 0;width:auto;font-size:.9rem}.back-link:hover{transform:translateX(-2px)}
+.room-actions{display:flex}.room-actions button{width:100%}.divider{display:flex;align-items:center;gap:12px;color:#98a4b8;font-size:.68rem;font-weight:1000;letter-spacing:1.5px}.divider:before,.divider:after{content:"";height:1px;background:#e2e9f4;flex:1}
+.join-row{display:flex;gap:10px}.join-row input{min-width:0;flex:1}.join-row button{width:auto;min-width:96px}.online-card{padding:15px;border:1px solid #e4eafa;border-radius:19px;background:#f8faff}.online-card .roster{margin-top:10px}.online-card .roster li{padding:8px 11px;font-size:.88rem}.mini-card{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;border:1px solid #e4eafa;border-radius:19px;background:#f8faff}.mini-card .eyebrow{text-align:left;margin-bottom:4px}.mini-card strong{font-size:1.1rem}.mini-card .muted{text-align:left;font-size:.82rem;margin-top:4px}.compact{width:auto;padding:11px 15px;white-space:nowrap}
+.code-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 12px;padding:18px;border:1px dashed #a9a1ee;border-radius:20px;background:#f5f3ff}.code-card span{font-size:.68rem;font-weight:1000;letter-spacing:1.5px;color:#7770ad}.code-card strong{font-size:2.2rem;letter-spacing:7px;color:#4538a2;grid-row:2}.code-card button{grid-column:2;grid-row:1 / span 2}.room-roster-head{display:flex;justify-content:space-between;align-items:center}.count-pill,.stats-pill{border-radius:30px;background:#eff3ff;color:#6556bb;padding:7px 11px;font-weight:900;font-size:.8rem}.roster{display:flex;flex-direction:column;gap:8px}.roster li{display:flex;align-items:center;justify-content:space-between;background:#f4f7fc;border:1px solid #e8eef7;border-radius:13px;color:#304565;padding:11px 13px;font-weight:800}.roster li:before{content:'●';color:#2dcc9a;margin-right:9px;font-size:.7rem}.roster li.bot:before{content:'🤖';font-size:.95rem}.room-controls{display:grid;gap:10px}.center{text-align:center}.toast{min-height:0;text-align:center;color:#a1414d;font-weight:800}.toast:not(:empty){background:#fff;padding:9px 13px;border-radius:12px;box-shadow:0 5px 20px #20375b15}
+.levels{gap:10px}.level-pick{background:#f4f6fc;color:#54657f;border:1px solid #e0e7f3;box-shadow:none;font-size:.9rem;padding:12px}.level-pick[aria-pressed="true"]{background:#6b57df;color:#fff;box-shadow:0 4px 0 #4635a9}.duel{gap:18px}.duel-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.duel-side{display:flex;flex-direction:column;gap:11px;min-width:0;padding:17px;border:1px solid #e3eafa;border-radius:21px;background:#fbfcff}.bot-side{background:linear-gradient(150deg,#f4f1ff,#fafbff)}.side-label{text-align:center;font-size:.65rem;font-weight:1000;letter-spacing:1.3px;color:#7565ce}.duel-side h3{text-align:center}.stats-pill{text-align:center}.status-box{min-height:57px;display:grid;place-items:center;text-align:center;background:#f0f5fc;color:#52647e;border-radius:13px;padding:9px;font-size:.83rem;font-weight:800;line-height:1.4}.status-box.good{background:#e0fff2;color:#14764f}.status-box.hint{background:#fff5dc;color:#855a00}.bot-guess{font-size:2.2rem;font-weight:1000;color:#6654d7;text-align:center;padding:2px}.feedback-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}.feedback-row #ngCorrect{grid-column:1 / -1}.feedback-row button{font-size:.8rem;padding:10px 5px}.result-box{background:#f2f0ff;border:1px solid #ded8ff;border-radius:16px;padding:14px;text-align:center;font-weight:900;line-height:1.5}.end{font-size:2.3rem;color:#5e4bd0;background:#f2f0ff}.compact-roster{flex-direction:row;flex-wrap:wrap}.compact-roster li{width:auto}.used-list{flex-direction:row;flex-wrap:wrap}.used-list li{font-size:.82rem}
+@media(max-width:600px){body{padding:15px 11px 38px}.screen{border-radius:23px;padding:22px 18px}.duel-grid{grid-template-columns:1fr}.welcome{padding-top:28px}h1{letter-spacing:-2px}.code-card strong{font-size:1.8rem}.join-row button{min-width:82px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -78,310 +104,116 @@ h1{color:#fff}
 </svg>
 </div>
 <main>
-  <h1>Rhyme War 🎤</h1>
-  <p id="msg" role="status"></p>
-
-  <section id="login">
-    <button id="google">Login with Google</button>
-    <button id="guest">▶ PLAY</button>
+  <section id="welcome" class="screen welcome">
+    <div class="brand-mark">RW</div>
+    <p class="eyebrow">THE FRIENDS-ONLY WORD BATTLE</p>
+    <h1>Rhyme <span>War</span></h1>
+    <p class="lead">Quick words. Clever rhymes. Big friend energy.</p>
+    <div class="welcome-actions"><button id="goPlay" class="primary big">⚡ PLAY</button><button id="goNumber" class="secondary big">🔢 Number Duel</button></div>
+    <div class="feature-row"><span>🌐 Online rooms</span><span>👥 Up to 7 players</span><span>🤖 Play with a bot</span></div>
+    <p class="tiny-note">Create a room, invite your friends, and start the word chain.</p>
   </section>
 
-  <section id="home" hidden>
-    <p id="stats"></p>
-    <input id="nick" maxlength="14" placeholder="Nickname (profile)">
-    <input id="code" maxlength="4" inputmode="numeric" placeholder="4-digit room code">
-    <div class="row"><button id="create">Create room</button><button id="join" class="alt">Join room</button></div>
+  <section id="login" class="screen panel" hidden>
+    <button class="back-link" id="backWelcome">← Back</button>
+    <p class="eyebrow">JUMP INTO THE GAME</p><h2>Choose how to play</h2>
+    <p class="muted">Sign in to save your wins, or enter as a guest.</p>
+    <button id="google" class="primary">Continue with Google</button>
+    <button id="guest" class="secondary">🎮 Play as Guest</button>
+    <p class="tiny-note">Guest play still lets you create and join online rooms.</p>
   </section>
 
-  <section id="local" hidden>
-    <p>Offline mode: ek hi phone, baari-baari khelo.</p>
-    <input id="names" placeholder="Names: Bhavin, Ravi">
-    <button id="startLocal">Start game</button>
+  <section id="home" class="screen panel" hidden>
+    <p class="eyebrow">THE LOBBY</p><h2>Ready to rhyme?</h2><p id="stats" class="muted"></p>
+    <label class="field-label" for="nick">Your player name</label><input id="nick" maxlength="14" placeholder="Pick a nickname">
+    <div class="room-actions"><button id="create" class="primary">＋ Create a room</button></div>
+    <div class="divider"><span>OR JOIN A FRIEND</span></div>
+    <label class="field-label" for="code">4-digit room code</label><div class="join-row"><input id="code" maxlength="4" inputmode="numeric" placeholder="1234"><button id="join" class="secondary">Join</button></div>
+    <div class="online-card"><div class="room-roster-head"><h3>Online players</h3><span class="count-pill">LIVE</span></div><ul id="onlinePlayers" class="roster"></ul><p id="onlineEmpty" class="muted">You’ll see friends here when they open the game.</p></div><div class="mini-card"><div><p class="eyebrow">QUICK MATCH</p><strong>Number Duel</strong><p class="muted">You and the computer guess each other’s number.</p></div><button id="goNumberLobby" class="secondary compact">Play</button></div>
+    <button id="signOut" class="back-link">Switch account</button>
   </section>
 
-  <select id="level" aria-label="Level">
-    <option value="2">Easy: last 2 letters</option>
-    <option value="3">Medium: last 3 letters</option>
-    <option value="4">Hard: last 4 letters</option>
-  </select>
-
-  <section id="game" hidden>
-    <p id="roomText"></p>
-    <ul id="players"></ul>
-    <div class="end" id="ending"></div>
-    <p id="turnText"></p>
-    <div id="word" aria-live="polite"></div>
-    <div id="kb"></div>
-    <div class="row"><button id="hint">Hint 💡</button><button id="send">Send ✔</button></div>
-    <button id="begin">Start game</button>
-    <ul id="used"></ul>
-    <button id="leave" class="alt">Leave room</button>
+  <section id="room" class="screen panel" hidden>
+    <button id="roomBack" class="back-link">← Leave room</button>
+    <p class="eyebrow">FRIENDS LOBBY</p><h2>Your room is ready</h2>
+    <div class="code-card"><span>ROOM CODE</span><strong id="roomCodeLabel">----</strong><button id="invite" class="secondary compact">Copy invite</button></div>
+    <div class="room-roster-head"><h3>Players here</h3><span id="roomCount" class="count-pill">1 / 7</span></div>
+    <ul id="roomPlayers" class="roster"></ul>
+    <label class="field-label" for="level">Rhyme challenge</label><select id="level" aria-label="Rhyme challenge"><option value="2">Easy · last 2 letters</option><option value="3">Medium · last 3 letters</option><option value="4">Hard · last 4 letters</option></select><div class="room-controls"><button id="addBot" class="secondary">🤖 Add computer player</button><button id="begin" class="primary">Start game</button></div>
+    <p id="roomHelp" class="muted center">Invite a friend with the code. You need at least 2 players to start.</p>
   </section>
 
-  <section id="numberGame" aria-labelledby="numberTitle">
-    <p class="solo-kicker">SOLO MINI GAME</p>
-    <h2 id="numberTitle">Guess the Number 🔢</h2>
-    <p class="solo-copy">Secret number dhoondo. Har guess ke baad hint milega — koi room ya login nahi chahiye.</p>
-    <div class="row" role="group" aria-label="Choose difficulty">
-      <button type="button" class="level-pick" id="ngEasy" aria-pressed="true">Easy · 0–100</button>
-      <button type="button" class="level-pick" id="ngHard" aria-pressed="false">Hard · 0–200</button>
+  <section id="numberGame" class="screen panel duel" hidden>
+    <button id="duelBack" class="back-link">← Back</button>
+    <p class="eyebrow">SOLO MINI GAME</p><h2>Number Duel <span>🔢</span></h2>
+    <p class="muted center">You guess the computer’s secret. The computer gets 10 tries to guess yours.</p>
+    <div class="row levels"><button type="button" class="level-pick" id="ngEasy" aria-pressed="true">Easy · 0–100</button><button type="button" class="level-pick" id="ngHard" aria-pressed="false">Hard · 0–200</button></div>
+    <div id="duelSetup"><label class="field-label" for="ngSecret">Choose your secret number</label><div class="join-row"><input id="ngSecret" type="number" min="0" max="100" placeholder="Keep it secret"><button id="ngLock" class="primary">Lock in</button></div><p id="ngSetupHint" class="muted center">Pick a number only you know. The computer will try to find it!</p></div>
+    <div id="duelPlay" hidden>
+      <div class="duel-grid">
+        <article class="duel-side"><div class="side-label">YOUR TURN</div><h3>Guess the bot’s number</h3><p id="ngPlayerStats" class="stats-pill"></p><div class="join-row"><input id="ngInput" type="number" min="0" max="100" placeholder="Your guess"><button id="ngGuess" class="primary compact">Guess</button></div><p id="ngPlayerStatus" class="status-box" role="status" aria-live="polite">Take your first guess.</p></article>
+        <article class="duel-side bot-side"><div class="side-label">BOT’S TURN</div><h3>Bot guesses your number</h3><p id="ngBotStats" class="stats-pill"></p><div class="bot-guess" id="ngBotGuess">?</div><div class="feedback-row"><button id="ngHigher" class="secondary compact">Higher ↑</button><button id="ngLower" class="secondary compact">Lower ↓</button><button id="ngCorrect" class="primary compact">Correct!</button></div><p id="ngBotStatus" class="status-box" role="status" aria-live="polite">Tell the bot if your number is higher or lower.</p></article>
+      </div>
     </div>
-    <p id="ngRange" class="solo-copy">Easy: 7 tries</p>
-    <p id="ngStatus" role="status" aria-live="polite">Pick a number and make your first guess!</p>
-    <div class="guess-row">
-      <input id="ngInput" type="number" inputmode="numeric" min="0" max="100" placeholder="Your guess" aria-label="Your number guess">
-      <button type="button" id="ngGuess">Guess</button>
-    </div>
-    <div class="row">
-      <button type="button" id="ngNew">New number ↻</button>
-      <p id="ngStats" aria-live="polite">0 guesses · 7 tries left</p>
-    </div>
+    <p id="ngResult" class="result-box" hidden></p><button id="ngNew" class="secondary" hidden>Play another round</button>
   </section>
+
+  <section id="game" class="screen panel" hidden>
+    <button id="leave" class="back-link">← Leave game</button>
+    <p class="eyebrow">ROOM <span id="roomText"></span></p><ul id="players" class="roster compact-roster"></ul>
+    <div class="end" id="ending"></div><p id="turnText" class="muted center"></p><div id="word" aria-live="polite"></div><div id="kb"></div>
+    <div class="row"><button id="hint" class="secondary">Hint 💡</button><button id="send" class="primary">Send ✔</button></div><ul id="used" class="used-list"></ul>
+  </section>
+  <p id="msg" role="status" class="toast"></p>
 </main>
 
-<!-- Firebase rules (Realtime Database > Rules):
-{"rules":{"rooms":{"$c":{".read":"auth != null",".write":"auth != null"}},
-"users":{"$u":{".read":"auth.uid === $u",".write":"auth.uid === $u"}}}} -->
+<!-- Firebase Realtime Database rules: room access for signed-in players, private user profiles, and signed-in online presence. -->
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-database-compat.js"></script>
 <script>
-// Firebase ka config yahan paste karo. Khali rahega to offline mode chalega.
-const CONFIG = {
-  apiKey: "AIzaSyDOJEqXLyN1rVrO1IJLdlXHS1jTiXpkcII",
-  authDomain: "rhym-words.firebaseapp.com",
-  databaseURL: "https://rhym-words-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "rhym-words",
-  appId: "1:351127979158:web:f83d20b6f7e91c5676eeb7"
-};
-const online = !!CONFIG.apiKey;
-const $ = id => document.getElementById(id);
-const TURN = 30000;
-let db, me, profile = {wins:0}, room = null, code = "", offset = 0, counted = false, busy = false, typed = "";
-
-const say = t => $("msg").textContent = t;
-const show = id => { ["login","home","local","game"].forEach(s => $(s).hidden = s !== id); $("level").hidden = id === "game" || id === "login"; };
-const now = () => Date.now() + offset;
-const ids = r => Object.keys(r.players).sort((a,b) => r.players[a].at - r.players[b].at);
-const alive = r => ids(r).filter(i => !r.players[i].out);
-
-// Room badlne ka ek hi rasta (online = transaction)
-function change(fn){
-  if(!online){ fn(room); render(); return Promise.resolve(); }
-  return db.ref("rooms/"+code).transaction(r => { if(r) fn(r); return r; });
-}
-function nextTurn(r, from){
-  const all = ids(r); let i = all.indexOf(from);
-  do { i = (i+1) % all.length; } while(r.players[all[i]].out);
-  r.turn = all[i]; r.deadline = now() + TURN;
-  if(alive(r).length < 2){ r.state = "over"; r.winner = alive(r)[0]; }
-}
-function start(r){
-  Object.values(r.players).forEach(p => p.out = false);
-  r.state = "play"; r.len = Number($("level").value); r.used = {}; r.ending = ""; r.winner = null;
-  r.turn = ids(r)[0]; r.deadline = now() + TURN;
-}
-
-async function sendWord(){
-  const w = typed;
-  const turn = room.turn;
-  if(busy || room.state !== "play" || (online && turn !== me)) return;
-  if(w.length < Math.max(3, room.len)) return say("Word thoda bada likho.");
-  if(room.ending && !w.endsWith(room.ending)) return say("Word '" + room.ending + "' se khatam hona chahiye.");
-  if(room.used && room.used[w]) return say("Ye word use ho chuka hai.");
-  busy = true;
-  try{
-    const res = await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/"+w);
-    if(res.status === 404){ busy = false; return say("Dictionary mein ye word nahi mila."); }
-  }catch(e){ /* internet nahi: word maan lo */ }
-  busy = false; say(""); setWord("");
-  await change(r => {
-    if(r.turn !== turn || r.state !== "play" || (r.used && r.used[w])) return;
-    r.used = r.used || {}; r.used[w] = now();
-    r.ending = r.ending || w.slice(-r.len);
-    nextTurn(r, turn);
-  });
-}
-
-function render(){
-  if(!room){ say("Room band ho gaya."); return show(online ? "home" : "local"); }
-  show("game");
-  const mine = !online || room.turn === me;
-  $("roomText").textContent = online ? "Room code: " + code : "Offline game";
-  $("players").replaceChildren(...ids(room).map(i => {
-    const li = document.createElement("li"), p = room.players[i];
-    li.textContent = p.name;
-    li.className = p.out ? "out" : (room.state === "play" && i === room.turn ? "turn" : "");
-    return li;
-  }));
-  $("used").replaceChildren(...Object.entries(room.used || {}).sort((a,b) => b[1]-a[1]).map(([w]) => {
-    const li = document.createElement("li"); li.textContent = w; return li;
-  }));
-  $("ending").textContent = room.state === "play" ? (room.ending ? "-" + room.ending : "Any word") : "";
-  $("word").hidden = $("kb").hidden = $("send").hidden = $("hint").hidden = !(room.state === "play" && mine);
-  $("begin").hidden = !(room.state !== "play" && (!online || room.host === me) && ids(room).length > 1);
-  $("level").hidden = $("begin").hidden;
-  $("begin").textContent = room.state === "over" ? "Play again" : "Start game";
-  if(room.state === "wait") $("turnText").textContent = "Players ka wait ho raha hai (kam se kam 2).";
-  if(room.state === "over"){
-    $("turnText").textContent = "🏆 Winner: " + room.players[room.winner].name;
-    if(online && room.winner === me && !counted){
-      counted = true; db.ref("users/"+me+"/wins").set(++profile.wins);
-    }
-  } else counted = false;
-}
-
-// Timer
-setInterval(() => {
-  if(!room || room.state !== "play") return;
-  const left = Math.ceil((room.deadline - now())/1000), turn = room.turn;
-  $("turnText").textContent = room.players[turn].name + " ki baari, " + Math.max(left,0) + " sec";
-  if(left < -1 || (!online && left <= 0))
-    change(r => { if(r.state === "play" && r.turn === turn && now() >= r.deadline){ r.players[turn].out = true; nextTurn(r, turn); } });
-}, 500);
-
-function enter(c){
-  code = c;
-  const ref = db.ref("rooms/"+code);
-  ref.on("value", s => { room = s.val(); if(!room) ref.off(); render(); });
-}
-async function go(isNew){
-  const name = $("nick").value.trim();
-  if(!name) return say("Pehle nickname likho.");
-  db.ref("users/"+me+"/name").set(name);
-  const c = isNew ? String(Math.floor(1000 + Math.random()*9000)) : $("code").value.trim();
-  if(!/^\d{4}$/.test(c)) return say("4-digit code likho.");
-  const ref = db.ref("rooms/"+c), snap = await ref.get(), player = {name, at: now(), out:false};
-  if(isNew){
-    if(snap.exists()) return say("Code busy hai, dobara Create dabao.");
-    await ref.set({host: me, state:"wait", players:{[me]: player}});
-    ref.onDisconnect().remove();               // temporary memory
-  } else {
-    if(!snap.exists()) return say("Room nahi mila.");
-    if(snap.val().state === "play") return say("Game chal raha hai, thoda wait karo.");
-    await ref.child("players/"+me).set(player);
-  }
-  say(""); enter(c);
-}
-
-// Apna keyboard
-function setWord(t){ typed = t.slice(0,14); $("word").textContent = typed; }
-function press(k){
-  if($("word").hidden) return;
-  if(k === "⌫") setWord(typed.slice(0,-1)); else setWord(typed + k);
-}
-["qwertyuiop","asdfghjkl","zxcvbnm⌫"].forEach(line => {
-  const row = document.createElement("div");
-  [...line].forEach(k => {
-    const b = document.createElement("button");
-    b.textContent = k; if(k === "⌫") b.className = "wide";
-    b.onclick = () => press(k); row.append(b);
-  });
-  $("kb").append(row);
-});
-document.addEventListener("keydown", e => {
-  if($("game").hidden) return;
-  if(e.key === "Enter"){ e.preventDefault(); sendWord(); }
-  else if(e.key === "Backspace") press("⌫");
-  else if(/^[a-z]$/i.test(e.key)) press(e.key.toLowerCase());
-});
-
-// Hint: computer ek word suggest karta hai, aadha chhupa ke
-$("hint").onclick = async () => {
-  if(!room.ending) return say("Pehla word kuch bhi likho, jaise cat.");
-  try{
-    const res = await fetch("https://api.datamuse.com/words?max=60&sp=*" + room.ending);
-    const list = (await res.json()).map(x => x.word).filter(w => /^[a-z]{3,10}$/.test(w) && !(room.used && room.used[w]));
-    if(!list.length) return say("Hint nahi mila.");
-    const w = list[Math.floor(Math.random() * Math.min(list.length, 15))];
-    say("Hint: " + w[0] + " _".repeat(Math.max(w.length - room.ending.length - 1, 0)) + " " + room.ending);
-  }catch(e){ say("Hint ke liye internet chahiye."); }
-};
-
-$("send").onclick = sendWord;
-$("begin").onclick = () => change(start);
-$("create").onclick = () => go(true).catch(e => say(e.message));
-$("join").onclick = () => go(false).catch(e => say(e.message));
-$("leave").onclick = async () => {
-  if(online){
-    const ref = db.ref("rooms/"+code); ref.off();
-    if(room.host === me) await ref.remove();
-    else await change(r => {
-      if(r.state === "play"){ r.players[me].out = true; if(r.turn === me || alive(r).length < 2) nextTurn(r, me); }
-      else delete r.players[me];
-    });
-  }
-  room = null; say(""); show(online ? "home" : "local");
-};
-$("startLocal").onclick = () => {
-  const list = $("names").value.split(",").map(n => n.trim()).filter(Boolean);
-  if(list.length < 2) return say("2 names comma se likho.");
-  room = {players:{}};
-  list.forEach((name,i) => room.players["p"+i] = {name, at:i});
-  say(""); start(room); render();
-};
-
-
-// Solo number game: works without Firebase or a multiplayer room.
-(() => {
-  const input = $("ngInput"), status = $("ngStatus"), stats = $("ngStats");
-  let max = 100, secret = 0, used = 0, ended = false;
-  const triesFor = n => n === 100 ? 7 : 8;
-  function startNumberRound(){
-    secret = Math.floor(Math.random() * (max + 1)); used = 0; ended = false;
-    input.value = ""; input.max = String(max); input.disabled = false; $("ngGuess").disabled = false;
-    $("ngRange").textContent = (max === 100 ? "Easy" : "Hard") + ": " + triesFor(max) + " tries · numbers 0–" + max;
-    status.className = ""; status.textContent = "Pick a number from 0 to " + max + " and make your first guess!";
-    stats.textContent = "0 guesses · " + triesFor(max) + " tries left";
-  }
-  function chooseNumberLevel(next){
-    max = next;
-    $("ngEasy").setAttribute("aria-pressed", String(max === 100));
-    $("ngHard").setAttribute("aria-pressed", String(max === 200));
-    startNumberRound();
-  }
-  function makeNumberGuess(){
-    if(ended) return;
-    const value = input.value.trim();
-    if(value === "") { status.className = "hint"; status.textContent = "Pehle apna guess type karo."; input.focus(); return; }
-    const guess = Number(value);
-    if(!Number.isInteger(guess) || guess < 0 || guess > max){ status.className = "hint"; status.textContent = "0 se " + max + " ke beech ek poora number daalo."; input.focus(); return; }
-    used++;
-    const left = triesFor(max) - used;
-    stats.textContent = used + (used === 1 ? " guess · " : " guesses · ") + left + " tries left";
-    if(guess === secret){
-      ended = true; status.className = "good"; status.textContent = "🎉 Sahi pakda! Number " + secret + " tha — " + used + (used === 1 ? " try" : " tries") + " mein!";
-    } else if(left <= 0){
-      ended = true; status.className = "hint"; status.textContent = "Round over! Number " + secret + " tha. New number dabao aur phir try karo.";
-    } else {
-      status.className = "hint"; status.textContent = (guess < secret ? "📈 Thoda higher!" : "📉 Thoda lower!") + " " + left + " tries aur hain.";
-      input.value = ""; input.focus();
-    }
-    if(ended){ input.disabled = true; $("ngGuess").disabled = true; }
-  }
-  $("ngEasy").onclick = () => chooseNumberLevel(100);
-  $("ngHard").onclick = () => chooseNumberLevel(200);
-  $("ngNew").onclick = startNumberRound;
-  $("ngGuess").onclick = makeNumberGuess;
-  input.addEventListener("keydown", event => { if(event.key === "Enter"){ event.preventDefault(); makeNumberGuess(); } });
-  startNumberRound();
-})();
-
-if(online){
-  firebase.initializeApp(CONFIG);
-  db = firebase.database();
-  db.ref(".info/serverTimeOffset").on("value", s => offset = s.val() || 0);
-  $("google").onclick = () => firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e => say(e.message));
-  $("guest").onclick = () => firebase.auth().signInAnonymously().catch(e => say(e.message));
-  firebase.auth().onAuthStateChanged(async u => {
-    if(!u) return show("login");
-    me = u.uid;
-    profile = {wins:0, ...(await db.ref("users/"+me).get()).val()};
-    $("nick").value = profile.name || (u.displayName || "").split(" ")[0];
-    $("stats").textContent = "Tumhari wins: " + profile.wins;
-    show("home");
-  });
-} else show("local");
+const CONFIG={apiKey:"AIzaSyDOJEqXLyN1rVrO1IJLdlXHS1jTiXpkcII",authDomain:"rhym-words.firebaseapp.com",databaseURL:"https://rhym-words-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"rhym-words",appId:"1:351127979158:web:f83d20b6f7e91c5676eeb7"};
+const online=!!CONFIG.apiKey,$=id=>document.getElementById(id),TURN=30000,MAX_PLAYERS=7;
+let db,me,profile={wins:0},room=null,code="",offset=0,counted=false,busy=false,typed="",authRequested=false,botTimerKey="",listenRef=null,presenceListener=null;
+const say=t=>$("msg").textContent=t;
+const screens=["welcome","login","home","room","numberGame","game"];
+const show=id=>{screens.forEach(s=>$(s).hidden=s!==id);say("");};
+const now=()=>Date.now()+offset;
+const ids=r=>Object.keys(r.players||{}).sort((a,b)=>(r.players[a].at||0)-(r.players[b].at||0));
+const alive=r=>ids(r).filter(i=>!r.players[i].out);
+const isBot=i=>!!(room&&room.players[i]&&room.players[i].bot);
+function change(fn){if(!online){fn(room);render();return Promise.resolve();}return db.ref("rooms/"+code).transaction(r=>{if(r)fn(r);return r;});}
+function nextTurn(r,from){const all=ids(r);if(!all.length)return;let i=all.indexOf(from),tries=0;do{i=(i+1)%all.length;tries++;}while(r.players[all[i]].out&&tries<=all.length);r.turn=all[i];r.deadline=now()+TURN;if(alive(r).length<2){r.state="over";r.winner=alive(r)[0]||null;}}
+function start(r){Object.values(r.players).forEach(p=>p.out=false);r.state="play";r.len=Number($("level").value);r.used={};r.ending="";r.winner=null;r.turn=ids(r)[0];r.deadline=now()+TURN;}
+async function sendWord(){if(!room)return;const w=typed.toLowerCase().trim(),turn=room.turn;if(busy||room.state!=="play"||(online&&turn!==me))return;if(w.length<Math.max(3,room.len))return say("Word thoda bada likho.");if(room.ending&&!w.endsWith(room.ending))return say("Word '"+room.ending+"' se khatam hona chahiye.");if(room.used&&room.used[w])return say("Ye word use ho chuka hai.");busy=true;try{const res=await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/"+encodeURIComponent(w));if(res.status===404){busy=false;return say("Dictionary mein ye word nahi mila.");}}catch(e){}busy=false;say("");setWord("");await change(r=>{if(r.turn!==turn||r.state!=="play"||(r.used&&r.used[w]))return;r.used=r.used||{};r.used[w]=now();r.ending=r.ending||w.slice(-r.len);nextTurn(r,turn);});}
+function renderOnline(data){const entries=Object.entries(data||{}).filter(([uid,p])=>p&&p.name).sort((a,b)=>a[1].name.localeCompare(b[1].name));$("onlinePlayers").replaceChildren(...entries.map(([uid,p])=>{const li=document.createElement("li");li.textContent=p.name+(uid===me?" · you":"");return li;}));$("onlineEmpty").hidden=entries.length>0;}
+function render(){if(!room){if($("room").hidden===false)show(me?"home":"welcome");return;}const waiting=room.state==="wait";show(waiting?"room":"game");const list=ids(room);$("roomCodeLabel").textContent=code;$("roomCount").textContent=list.length+" / "+MAX_PLAYERS;$("roomPlayers").replaceChildren(...list.map(i=>{const li=document.createElement("li"),p=room.players[i];li.textContent=p.name+(p.bot?" · Computer":" · Online");if(p.bot)li.className="bot";return li;}));const canHost=!online||room.host===me;$("begin").disabled=!canHost||list.length<2;$("begin").textContent=room.state==="over"?"Play again":"Start game";$("addBot").disabled=!canHost||list.length>=MAX_PLAYERS;$("roomHelp").textContent=list.length>=MAX_PLAYERS?"Room full — 7 players ready.":list.length<2?"Invite a friend, or add the computer. You need at least 2 players to start.":"Room ready! Start when everyone has joined (maximum 7).";
+$("roomText").textContent=code;$("players").replaceChildren(...list.map(i=>{const li=document.createElement("li"),p=room.players[i];li.textContent=p.name+(p.bot?" 🤖":"");li.className=p.out?"out":(room.state==="play"&&i===room.turn?"turn":"");return li;}));$("used").replaceChildren(...Object.entries(room.used||{}).sort((a,b)=>b[1]-a[1]).map(([w])=>{const li=document.createElement("li");li.textContent=w;return li;}));$("ending").textContent=room.state==="play"?(room.ending?"-"+room.ending:"Any word"):"";const mine=!online||room.turn===me;$("word").hidden=$("kb").hidden=$("send").hidden=$("hint").hidden=!(room.state==="play"&&mine);if(room.state==="wait")$("turnText").textContent="Room lobby · waiting for the host to start.";if(room.state==="over"){$("turnText").textContent=room.winner?"🏆 Winner: "+room.players[room.winner].name:"Round over";if(online&&room.winner===me&&!counted){counted=true;profile.wins=(profile.wins||0)+1;db.ref("users/"+me+"/wins").set(profile.wins);$("stats").textContent="Wins saved: "+profile.wins;}}else{counted=false;if(room.state==="play")$("turnText").textContent=room.players[room.turn].name+" ki baari";}
+if(room.state==="play"&&isBot(room.turn)){const key=code+":"+room.turn+":"+room.deadline;if(botTimerKey!==key){botTimerKey=key;setTimeout(()=>botPlayWord(room.turn,key),1200);}}else botTimerKey="";}
+const botWords=["cat","hat","bat","mat","rat","boat","coat","goat","float","light","night","bright","right","day","play","stay","way","time","rhyme","game","name","same","frame","dream","team","stream","blue","true","new","through","tree","free","see","bee","sun","fun","run","star","car","far","heart","start","smile","while","style","stone","phone","alone","green","queen","screen","book","look","cook","took","door","floor","more","store","rain","train","brain","plane","red","bed","head","said","gold","cold","told","bold","friend","end","send","bend"];
+async function botPlayWord(turn,key){if(!room||room.state!=="play"||room.turn!==turn||botTimerKey!==key)return;let choices=[];const ending=room.ending||"";try{const res=await fetch("https://api.datamuse.com/words?max=80&sp=*"+encodeURIComponent(ending));choices=(await res.json()).map(x=>x.word.toLowerCase()).filter(w=>/^[a-z]{3,14}$/.test(w)&&w.endsWith(ending)&&w.length>=Math.max(3,room.len)&&!(room.used&&room.used[w]));}catch(e){}if(!choices.length)choices=botWords.filter(w=>w.endsWith(ending)&&w.length>=Math.max(3,room.len)&&!(room.used&&room.used[w]));const picked=choices[Math.floor(Math.random()*choices.length)];await change(r=>{if(r.state!=="play"||r.turn!==turn)return;if(picked){r.used=r.used||{};r.used[picked]=now();r.ending=r.ending||picked.slice(-r.len);}else r.players[turn].out=true;nextTurn(r,turn);});}
+setInterval(()=>{if(!room||room.state!=="play"||!room.turn||isBot(room.turn))return;const turn=room.turn,left=Math.ceil((room.deadline-now())/1000);$("turnText").textContent=room.players[turn].name+" ki baari · "+Math.max(0,left)+" sec";if(left<0)change(r=>{if(r.state==="play"&&r.turn===turn&&now()>=r.deadline){r.players[turn].out=true;nextTurn(r,turn);}});},500);
+function enter(c){code=c;botTimerKey="";if(listenRef)listenRef.off();listenRef=db.ref("rooms/"+code);listenRef.on("value",s=>{room=s.val();if(!room){listenRef.off();say("Room band ho gaya.");show("home");return;}render();});}
+async function go(isNew){const name=$("nick").value.trim();if(!name)return say("Pehle nickname likho.");if(!me)return say("Pehle Google ya Guest se enter karo.");db.ref("users/"+me+"/name").set(name);db.ref("presence/"+me+"/name").set(name);profile.name=name;let c=isNew?String(Math.floor(1000+Math.random()*9000)):$("code").value.trim();if(!/^\d{4}$/.test(c))return say("4-digit code likho.");const ref=db.ref("rooms/"+c),player={name,at:now(),out:false};if(isNew){const snap=await ref.get();if(snap.exists())return say("Code busy hai, Create dobara dabao.");await ref.set({host:me,state:"wait",players:{[me]:player}});ref.onDisconnect().remove();}else{const snap=await ref.get();if(!snap.exists())return say("Room nahi mila.");const current=snap.val();if(current.state==="play")return say("Game chal raha hai, thoda wait karo.");if(Object.keys(current.players||{}).length>=MAX_PLAYERS&&!current.players[me])return say("Room full hai (7 players max).");const tx=await ref.child("players").transaction(players=>{players=players||{};if(!players[me]&&Object.keys(players).length>=MAX_PLAYERS)return;players[me]=player;return players;});if(!tx.committed)return say("Room full hai (7 players max).");await ref.child("players/"+me).onDisconnect().remove();}say("");enter(c);}
+function setWord(t){typed=t.slice(0,14);$("word").textContent=typed;}function press(k){if($("word").hidden)return;if(k==="⌫")setWord(typed.slice(0,-1));else setWord(typed+k);}
+["qwertyuiop","asdfghjkl","zxcvbnm⌫"].forEach(line=>{const row=document.createElement("div");[...line].forEach(k=>{const b=document.createElement("button");b.textContent=k;if(k==="⌫")b.className="wide";b.onclick=()=>press(k);row.append(b);});$("kb").append(row);});
+document.addEventListener("keydown",e=>{if($("game").hidden)return;if(e.key==="Enter"){e.preventDefault();sendWord();}else if(e.key==="Backspace")press("⌫");else if(/^[a-z]$/i.test(e.key))press(e.key.toLowerCase());});
+$("hint").onclick=async()=>{if(!room.ending)return say("Pehla word kuch bhi likho, jaise cat.");try{const res=await fetch("https://api.datamuse.com/words?max=60&sp=*"+room.ending),list=(await res.json()).map(x=>x.word).filter(w=>/^[a-z]{3,10}$/.test(w)&&!(room.used&&room.used[w]));if(!list.length)return say("Hint nahi mila.");const w=list[Math.floor(Math.random()*Math.min(list.length,15))];say("Hint: "+w[0]+" _".repeat(Math.max(w.length-room.ending.length-1,0))+" "+room.ending);}catch(e){say("Hint ke liye internet chahiye.");}};
+$("goPlay").onclick=()=>show("login");$("backWelcome").onclick=()=>show("welcome");$("create").onclick=()=>go(true).catch(e=>say(e.message));$("join").onclick=()=>go(false).catch(e=>say(e.message));$("begin").onclick=()=>{if(room)change(start);};$("addBot").onclick=()=>change(r=>{if(Object.keys(r.players).length>=MAX_PLAYERS)return;const id="bot-"+Math.random().toString(36).slice(2,8);r.players[id]={name:"RhymeBot",at:now()+Object.keys(r.players).length/100,bot:true,out:false};});
+$("roomBack").onclick=async()=>{if(!room)return;if(listenRef)listenRef.off();if(room.host===me)await db.ref("rooms/"+code).remove();else await db.ref("rooms/"+code+"/players/"+me).remove();room=null;botTimerKey="";show("home");};$("leave").onclick=$("roomBack").onclick;
+$("invite").onclick=async()=>{const link=location.origin+location.pathname+"?room="+code;try{await navigator.clipboard.writeText("Join my Rhyme War room! Code: "+code+" · "+link);say("Invite link and room code copied!");}catch(e){say("Room code: "+code+" — send it to your friend.");}};
+$("signOut").onclick=()=>firebase.auth().signOut().then(()=>{me=null;show("welcome");});
+$("google").onclick=()=>{authRequested=true;firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>say("Login nahi ho saka: "+e.message));};$("guest").onclick=()=>{authRequested=true;firebase.auth().signInAnonymously().catch(e=>say("Guest login nahi ho saka: "+e.message));};
+$("level").hidden=true;$("goNumber").onclick=$("goNumberLobby").onclick=()=>{resetDuel();show("numberGame");};$("duelBack").onclick=()=>show(me?"home":"welcome");
+// Two-way number duel. Both sides get ten guesses.
+(()=>{let max=100,secret=0,mySecret=null,playerTries=0,botTries=0,botLow=0,botHigh=100,playerDone=false,botDone=false,playerFound=false,botFound=false;const status=(id,text,kind="")=>{$(id).textContent=text;$(id).className="status-box "+kind;};function finishIfDone(){if(!playerDone||!botDone)return;$("duelPlay").hidden=true;$("ngResult").hidden=false;$("ngNew").hidden=false;const outcome=playerFound?"You found the bot’s number in "+playerTries+" tries!":"The bot’s number was "+secret+".";const botOutcome=botFound?"Bot found yours in "+botTries+" tries.":"Bot couldn’t find your number in 10 tries.";$("ngResult").textContent="🏁 Duel complete · "+outcome+" "+botOutcome;}
+function resetDuel(){mySecret=null;playerTries=botTries=0;botLow=0;botHigh=max;playerDone=botDone=playerFound=botFound=false;$("ngSecret").value="";$("ngSecret").max=String(max);$("ngInput").value="";$("ngInput").max=String(max);$("duelSetup").hidden=false;$("duelPlay").hidden=true;$("ngResult").hidden=true;$("ngNew").hidden=true;$("ngSetupHint").textContent="Pick a number only you know. The computer will try to find it!";}
+function paint(){const pc=botLow<=botHigh?Math.floor((botLow+botHigh)/2):"—";$("ngBotGuess").textContent=botDone?"Done":pc;$("ngPlayerStats").textContent=playerTries+" / 10 tries";$("ngBotStats").textContent=botTries+" / 10 tries";$("ngInput").disabled=playerDone;$("ngGuess").disabled=playerDone;["ngHigher","ngLower","ngCorrect"].forEach(id=>$(id).disabled=botDone);}
+function lockSecret(){const val=$("ngSecret").value.trim(),n=Number(val);if(val===""||!Number.isInteger(n)||n<0||n>max){$("ngSetupHint").textContent="Enter a whole number from 0 to "+max+".";return;}mySecret=n;secret=Math.floor(Math.random()*(max+1));botLow=0;botHigh=max;playerTries=botTries=0;playerDone=botDone=playerFound=botFound=false;$("duelSetup").hidden=true;$("duelPlay").hidden=false;status("ngPlayerStatus","Guess the computer’s secret number.");status("ngBotStatus","Bot’s first guess is ready. Tell it higher, lower, or correct.");paint();}
+function guess(){if(playerDone)return;const raw=$("ngInput").value,n=Number(raw);if(raw===""||!Number.isInteger(n)||n<0||n>max){status("ngPlayerStatus","Enter a whole number from 0 to "+max+".","hint");return;}playerTries++;if(n===secret){playerDone=playerFound=true;status("ngPlayerStatus","🎯 Correct! The bot picked "+secret+".","good");}else if(playerTries>=10){playerDone=true;status("ngPlayerStatus","Out of tries. The bot’s number was "+secret+".","hint");}else{status("ngPlayerStatus",(n<secret?"📈 Go higher":"📉 Go lower")+" · "+(10-playerTries)+" tries left","hint");$("ngInput").value="";}paint();finishIfDone();}
+function botFeedback(kind){if(botDone)return;const g=botLow<=botHigh?Math.floor((botLow+botHigh)/2):null;if(g===null){botDone=true;status("ngBotStatus","Bot ran out of possible numbers.","hint");}else{botTries++;if(kind==="correct"){botDone=botFound=true;status("ngBotStatus","🤖 Got it! The bot found your number: "+g+".","good");}else{if(kind==="higher")botLow=g+1;else botHigh=g-1;if(botTries>=10){botDone=true;status("ngBotStatus","Bot used all 10 tries. You win!","good");}else status("ngBotStatus","Bot guessed "+g+". Now it will go "+(kind==="higher"?"higher":"lower")+".","hint");}}paint();finishIfDone();}
+function setLevel(n){max=n;$("ngEasy").setAttribute("aria-pressed",String(max===100));$("ngHard").setAttribute("aria-pressed",String(max===200));resetDuel();}$("ngEasy").onclick=()=>setLevel(100);$("ngHard").onclick=()=>setLevel(200);$("ngLock").onclick=lockSecret;$("ngGuess").onclick=guess;$("ngInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();guess();}});$("ngHigher").onclick=()=>botFeedback("higher");$("ngLower").onclick=()=>botFeedback("lower");$("ngCorrect").onclick=()=>botFeedback("correct");$("ngNew").onclick=resetDuel;resetDuel();})();
+if(online){firebase.initializeApp(CONFIG);db=firebase.database();db.ref(".info/serverTimeOffset").on("value",s=>offset=s.val()||0);firebase.auth().onAuthStateChanged(async u=>{if(!u){if(presenceListener){db.ref("presence").off("value",presenceListener);presenceListener=null;}me=null;if(authRequested)show("login");return;}me=u.uid;const data=(await db.ref("users/"+me).get()).val()||{};profile={wins:0,...data};$("nick").value=profile.name||(u.displayName||"").split(" ")[0]||(u.isAnonymous?"Guest":"");$("stats").textContent="Your wins · "+profile.wins;const myPresence=db.ref("presence/"+me);await myPresence.set({name:$("nick").value||"Guest",since:now()});myPresence.onDisconnect().remove();if(presenceListener)db.ref("presence").off("value",presenceListener);presenceListener=s=>renderOnline(s.val());db.ref("presence").on("value",presenceListener);const inviteCode=new URLSearchParams(location.search).get("room");if(inviteCode&&/^\d{4}$/.test(inviteCode))$("code").value=inviteCode;if(authRequested){authRequested=false;show("home");}else show("welcome");});}else show("welcome");
 </script>
 </body>
 </html>
